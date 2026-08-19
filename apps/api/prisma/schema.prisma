@@ -1,0 +1,352 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String     @id @default(cuid())
+  email         String     @unique
+  name          String?
+  password      String
+  avatar        String?
+  phone         String?
+  role          Role       @default(USER)
+  
+  // OAuth fields
+  googleId      String?    @unique
+  facebookId    String?    @unique
+  
+  // Password reset
+  resetToken        String?
+  resetTokenExpiry  DateTime?
+
+  // Account status
+  banned        Boolean    @default(false)
+  bannedAt      DateTime?
+  
+  // Bank account for receiving gifts
+  bankAccount   BankAccount?
+  
+  // Relations
+  cards         Card[]
+  editors       EditorInvite[]
+  guests        Guest[]
+  wishes        Wish[]
+  gifts         Gift[]
+  withdrawals   Withdrawal[]
+  subscriptions Subscription[]
+  payments      Payment[]
+  
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model BankAccount {
+  id            String     @id @default(cuid())
+  userId        String     @unique
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  accountNumber String
+  accountHolder String
+  bankCode      String     // VietcomBank, Agribank, etc
+  accountType   String?    // Savings, Checking
+  
+  withdrawals   Withdrawal[]
+  
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model Template {
+  id            String     @id @default(cuid())
+  name          String
+  description   String?
+  category      String     // traditional, modern, romantic, vintage
+  tier          String     @default("free") // free, basic, premium
+  thumbnail     String
+  preview       String
+  
+  // Block structure (JSON)
+  blocks        Json       // Array of block definitions
+  
+  status        String     @default("draft") // draft, approved, rejected
+  rejectionReason String?
+  
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  
+  cards         Card[]
+}
+
+model Card {
+  id            String     @id @default(cuid())
+  userId        String
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  templateId    String?
+  template      Template?  @relation(fields: [templateId], references: [id])
+  
+  // Metadata
+  name          String     @default("Untitled Card")
+  title         String?
+  slug          String?    @unique
+  description   String?
+  customDomain  String?    @unique
+  
+  // Wedding info
+  brideName     String?
+  groomName     String?
+  weddingDate   DateTime?
+  location      String?
+  story         String?
+  
+  // Theme
+  theme         Json?      // Colors, fonts, etc
+  
+  // Content
+  content       Json       @default("{}")  // Full block content
+  design        Json?      // Design settings
+  ogTags        Json?      // Open Graph metadata
+  
+  // Publishing
+  published     Boolean    @default(false)
+  publishedAt   DateTime?
+  
+  // Statistics
+  viewCount     Int        @default(0)
+  likeCount     Int        @default(0)
+  
+  // Relations
+  editors       EditorInvite[]
+  media         Media[]
+  guests        Guest[]
+  wishes        Wish[]
+  gifts         Gift[]
+  subscriptions Subscription[]
+  analytics     Analytics?
+  
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model EditorInvite {
+  id            String     @id @default(cuid())
+  cardId        String
+  card          Card       @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  
+  inviteeId     String
+  invitee       User       @relation(fields: [inviteeId], references: [id], onDelete: Cascade)
+  
+  token         String     @unique
+  status        String     @default("pending") // pending, accepted, rejected
+  
+  createdAt     DateTime   @default(now())
+  acceptedAt    DateTime?
+}
+
+model Media {
+  id            String     @id @default(cuid())
+  cardId        String
+  card          Card       @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  
+  type          String     // image, video, music
+  url           String
+  title         String?
+  section       String?    // cover, gallery, etc
+  order         Int        @default(0)
+  
+  createdAt     DateTime   @default(now())
+}
+
+model Guest {
+  id            String     @id @default(cuid())
+  cardId        String
+  card          Card       @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  
+  userId        String
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  name          String
+  email         String?
+  phone         String?
+  
+  // Invitation tracking
+  inviteToken   String     @unique
+  sentAt        DateTime?
+  viewedAt      DateTime?
+  
+  // RSVP
+  rsvpStatus    String?    // attending, not_attending, pending
+  rsvpCount     Int        @default(1)
+  rsvpAt        DateTime?
+  
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model Wish {
+  id            String     @id @default(cuid())
+  cardId        String
+  card          Card       @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  
+  // Author can be a registered user or anonymous
+  authorId      String?
+  author        User?      @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  
+  // For anonymous wishes
+  guestName     String?
+  guestEmail    String?
+  
+  content       String
+  
+  // Moderation
+  status        String     @default("pending") // pending, approved, rejected
+  hidden        Boolean    @default(false)
+  pinned        Boolean    @default(false)
+  
+  // Reports
+  reportCount   Int        @default(0)
+  reports       Report[]
+  
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model Gift {
+  id            String     @id @default(cuid())
+  cardId        String
+  card          Card       @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  
+  donorId       String?
+  donor         User?      @relation(fields: [donorId], references: [id])
+  
+  // Donor info (for anonymous)
+  senderName    String?
+  senderEmail   String?
+  message       String?
+  
+  // Payment tracking
+  amount        Float
+  currency      String     @default("VND")
+  paymentMethod String     // bank_transfer, momo, zalopay, vnpay
+  transactionId String?    @unique
+  
+  // Status
+  status        String     @default("pending") // pending, confirmed, failed
+  
+  createdAt     DateTime   @default(now())
+}
+
+model Report {
+  id            String     @id @default(cuid())
+  wishId        String
+  wish          Wish       @relation(fields: [wishId], references: [id], onDelete: Cascade)
+  
+  reason        String     // spam, offensive, inappropriate
+  description   String?
+  
+  // Admin action
+  resolved      Boolean    @default(false)
+  resolutionNote String?
+  
+  createdAt     DateTime   @default(now())
+}
+
+model Subscription {
+  id            String     @id @default(cuid())
+  cardId        String
+  card          Card       @relation(fields: [cardId], references: [id], onDelete: Cascade)
+
+  userId        String
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  planId        String
+  plan          Plan       @relation(fields: [planId], references: [id])
+
+  // Payment linkage
+  paymentId     String?    @unique
+
+  status        String     @default("active") // active, canceled, expired
+
+  startDate     DateTime   @default(now())
+  endDate       DateTime?
+
+  createdAt     DateTime   @default(now())
+}
+
+model Plan {
+  id            String     @id @default(cuid())
+  name          String     @unique // free, basic, premium
+  displayName   String
+  price         Float      @default(0)
+  duration      Int        @default(0) // days, 0 = unlimited
+  
+  features      Json       // Feature flags object
+  
+  subscriptions Subscription[]
+  
+  createdAt     DateTime   @default(now())
+}
+
+model Payment {
+  id            String     @id @default(cuid())
+  
+  userId        String
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Context: what this payment is for
+  cardId        String?
+  planId        String?
+  subscriptionId String?   @unique
+  
+  amount        Float
+  currency      String     @default("VND")
+  
+  provider      String     // vnpay, momo, bank_transfer
+  transactionId String?    @unique
+  
+  status        String     @default("pending") // pending, completed, failed, confirmed
+  
+  createdAt     DateTime   @default(now())
+  completedAt   DateTime?
+}
+
+model Withdrawal {
+  id            String     @id @default(cuid())
+  userId        String
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  amount        Float
+  
+  bankAccountId String
+  bankAccount   BankAccount @relation(fields: [bankAccountId], references: [id])
+  
+  status        String     @default("pending") // pending, processing, completed, rejected
+  rejectionReason String?
+  
+  createdAt     DateTime   @default(now())
+  processedAt   DateTime?
+}
+
+model Analytics {
+  id            String     @id @default(cuid())
+  cardId        String     @unique
+  card          Card       @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  
+  googleAnalyticsId String?
+  facebookPixelId   String?
+  
+  customDomain  String?
+  
+  updatedAt     DateTime   @updatedAt
+}
+
+enum Role {
+  USER
+  ADMIN
+  MODERATOR
+}

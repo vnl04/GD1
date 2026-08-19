@@ -1,0 +1,77 @@
+{
+  "invite_id": "theme-white-floral",
+  "type": "wedding",
+  "theme_token": {
+    "palette": {
+      "primary": "#4A3728",
+      "secondary": "#E8B4C8",
+      "background": "#FFFCFD",
+      "text": "#3D2B1F"
+    },
+    "font": { "heading": "Playfair Display", "body": "Inter" },
+    "background_motif": "plain",
+    "corner_radius": "rounded",
+    "photo_frame_style": "polaroid"
+  },
+  "music_url": null,
+  "sections": [
+    {
+      "type": "hero",
+      "groom_name": "Tuấn Kiệt",
+      "bride_name": "Bảo Châu",
+      "cover_quote": "Hai trái tim, một nhà, một hành trình.",
+      "cover_image_url": "/assets/demo/cover.jpg"
+    },
+    {
+      "type": "invitation_text",
+      "body": "Trân trọng kính mời quý vị đến tham dự lễ cưới của chúng tôi. Buổi lễ sẽ diễn ra trong không gian ấm cúng và đầy hoa tươi, mong được đón tiếp quý khách."
+    },
+    {
+      "type": "family_info",
+      "groom_family": {
+        "father": "Võ Văn Kiệt",
+        "mother": "Đinh Thị Lan",
+        "address": "55 Pasteur, Quận 1, TP.HCM"
+      },
+      "bride_family": {
+        "father": "Đặng Văn Châu",
+        "mother": "Bùi Thị Bông",
+        "address": "78 Nam Kỳ Khởi Nghĩa, Quận 3, TP.HCM"
+      }
+    },
+    {
+      "type": "datetime",
+      "event_datetime_iso": "2026-10-10T16:00:00+07:00",
+      "lunar_date_text": "Tức ngày 29 tháng 8 năm Bính Ngọ",
+      "show_countdown": true
+    },
+    {
+      "type": "location",
+      "venue_name": "Lầu Thư Hương Garden",
+      "address": "300 Lý Thường Kiệt, Quận Tân Bình, TP.HCM",
+      "map_embed_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.141578502396!2d106.66174787480509!3d10.799786489345758!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175292415170d11%3A0x6b04323607a70a35!2sThe%20Adora%20Center!5e0!3m2!1svi!2s!4v1724064500000!5m2!1svi!2s",
+      "map_link": "https://maps.app.goo.gl/example"
+    },
+    {
+      "type": "gallery",
+      "layout": "grid",
+      "images": [
+        "/assets/demo/g1.jpg",
+        "/assets/demo/g2.jpg",
+        "/assets/demo/g3.jpg",
+        "/assets/demo/g4.jpg"
+      ]
+    },
+    {
+      "type": "rsvp_form",
+      "guest_name_placeholder": "Họ và tên",
+      "message_placeholder": "Gửi lời chúc mừng...",
+      "options": ["Sẽ tham dự", "Không thể tham dự"]
+    },
+    {
+      "type": "thank_you",
+      "message": "Mỗi nụ cười và lời chúc của quý vị là điều chúng tôi trân trọng nhất trong ngày hôm nay.",
+      "contact_info": "Hotline: 0933 888 999"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "invite_id": "theme-red-gold",
+  "type": "wedding",
+  "theme_token": {
+    "palette": {
+      "primary": "#8B0000",
+      "secondary": "#D4AF37",
+      "background": "#FFF9F0",
+      "text": "#2D1A00"
+    },
+    "font": { "heading": "Playfair Display", "body": "Inter" },
+    "background_motif": "floral_frame",
+    "corner_radius": "sharp",
+    "photo_frame_style": "arch"
+  },
+  "music_url": null,
+  "sections": [
+    {
+      "type": "hero",
+      "groom_name": "Quốc Anh",
+      "bride_name": "Hồng Nhung",
+      "cover_quote": "Kết duyên trăm năm, hạnh phúc vạn đời.",
+      "cover_image_url": "/assets/demo/cover.jpg"
+    },
+    {
+      "type": "invitation_text",
+      "body": "Trân trọng kính mời quý khách đến dự lễ thành hôn của đôi trẻ. Sự hiện diện của quý vị sẽ là niềm hạnh phúc vô bờ cho hai gia đình chúng tôi trong ngày trọng đại này."
+    },
+    {
+      "type": "family_info",
+      "groom_family": {
+        "father": "Trần Văn Minh",
+        "mother": "Nguyễn Thị Hoa",
+        "address": "88 Điện Biên Phủ, Quận 3, TP.HCM"
+      },
+      "bride_family": {
+        "father": "Lê Văn Phúc",
+        "mother": "Phạm Thị Mai",
+        "address": "120 Cách Mạng Tháng 8, Quận 10, TP.HCM"
+      }
+    },
+    {
+      "type": "datetime",
+      "event_datetime_iso": "2026-11-15T10:30:00+07:00",
+      "lunar_date_text": "Tức ngày 25 tháng 9 năm Bính Ngọ",
+      "show_countdown": true
+    },
+    {
+      "type": "location",
+      "venue_name": "Nhà Hàng Tiệc Cưới Hoàng Gia",
+      "address": "123 Nguyễn Trãi, Quận 5, TP. Hồ Chí Minh",
+      "map_embed_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.141578502396!2d106.66174787480509!3d10.799786489345758!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175292415170d11%3A0x6b04323607a70a35!2sThe%20Adora%20Center!5e0!3m2!1svi!2s!4v1724064500000!5m2!1svi!2s",
+      "map_link": "https://maps.app.goo.gl/example"
+    },
+    {
+      "type": "gallery",
+      "layout": "carousel",
+      "images": [
+        "/assets/demo/g1.jpg",
+        "/assets/demo/g2.jpg",
+        "/assets/demo/g3.jpg"
+      ]
+    },
+    {
+      "type": "rsvp_form",
+      "guest_name_placeholder": "Tên của bạn",
+      "message_placeholder": "Lời chúc phúc đến đôi uyên ương...",
+      "options": ["Sẽ tham dự", "Không thể tham dự"]
+    },
+    {
+      "type": "gift",
+      "bank_accounts": [
+        { "owner": "Trần Quốc Anh", "bank": "Techcombank", "account_number": "9988776655" }
+      ]
+    },
+    {
+      "type": "thank_you",
+      "message": "Cảm ơn quý khách đã đến chung vui. Tình cảm của quý vị là món quà vô giá với chúng tôi.",
+      "contact_info": "Hotline: 0911 234 567"
+    }
+  ]
+}

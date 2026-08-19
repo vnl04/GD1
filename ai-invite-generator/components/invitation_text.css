@@ -1,0 +1,75 @@
+/* invitation_text.css — PREMIUM REBUILD */
+.invitation-section {
+  background-color: var(--color-background);
+  padding: 72px 20px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle radial background blur */
+.invitation-section::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-secondary) 12%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+.invitation-container {
+  position: relative;
+  z-index: 1;
+}
+
+.invitation-icon-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.invitation-icon-circle {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+.invitation-icon-circle--filled {
+  background: linear-gradient(135deg, var(--color-secondary), color-mix(in srgb, var(--color-secondary) 70%, var(--color-primary)));
+  color: white;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--color-secondary) 35%, transparent);
+}
+.invitation-icon-circle--outline {
+  border: 2px solid color-mix(in srgb, var(--color-secondary) 40%, transparent);
+  color: var(--color-secondary);
+  background: rgba(255,255,255,0.6);
+}
+
+.invitation-body {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--color-text);
+  max-width: 440px;
+  margin: 20px auto 0;
+  font-style: italic;
+  background: white;
+  border-radius: var(--radius-2xl);
+  padding: 28px 24px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 20%, transparent);
+  position: relative;
+}
+
+/* Quote marks */
+.invitation-body::before {
+  content: '"';
+  position: absolute;
+  top: 8px; left: 18px;
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  color: var(--color-secondary);
+  opacity: 0.3;
+  line-height: 1;
+}

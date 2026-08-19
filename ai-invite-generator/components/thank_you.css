@@ -1,0 +1,89 @@
+/* thank_you.css */
+.thankyou-section {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    var(--color-primary) 0%,
+    color-mix(in srgb, var(--color-primary) 80%, var(--color-secondary)) 100%
+  );
+  padding: 0 20px 80px;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* SVG wave divider at the top */
+.thankyou-wave {
+  width: 100%;
+  height: 60px;
+  background: var(--color-background);
+  clip-path: ellipse(55% 100% at 50% 0%);
+  margin-bottom: 0;
+}
+
+.thankyou-content {
+  padding: 32px 0 16px;
+  max-width: var(--section-max-width);
+  margin: 0 auto;
+}
+
+.thankyou-heart {
+  font-size: 2.5rem;
+  color: var(--color-secondary);
+  display: block;
+  margin-bottom: 12px;
+  animation: heart-beat 1.5s ease-in-out infinite;
+}
+
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.15); }
+  60% { transform: scale(1); }
+}
+
+.thankyou-title {
+  color: white;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+}
+
+.thankyou-section .section-divider {
+  max-width: 160px;
+  margin: 12px auto;
+}
+
+.thankyou-section .section-divider-line {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.thankyou-section .section-divider-icon {
+  color: var(--color-secondary);
+}
+
+.thankyou-message {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.8;
+  font-style: italic;
+  max-width: 400px;
+  margin: 16px auto 0;
+}
+
+.thankyou-contact {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.03em;
+}
+
+.thankyou-footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.thankyou-footer-text {
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: var(--color-secondary);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}

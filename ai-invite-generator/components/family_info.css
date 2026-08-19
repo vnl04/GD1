@@ -1,0 +1,115 @@
+/* family_info.css — PREMIUM REBUILD */
+.family-section {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--color-primary) 6%, var(--color-background)) 0%,
+    var(--color-background) 100%
+  );
+  padding: 72px 20px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative circles in background */
+.family-section::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-secondary) 15%, transparent), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.family-section::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-primary) 8%, transparent), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.family-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.family-card {
+  background: white;
+  border-radius: var(--radius-2xl);
+  padding: 28px 22px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.04);
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 20%, transparent);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.family-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+}
+/* Top accent bar */
+.family-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-primary));
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+}
+/* Decorative circle in card corner */
+.family-card::after {
+  content: '';
+  position: absolute;
+  top: -20px; right: -20px;
+  width: 80px; height: 80px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-secondary) 15%, transparent), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.family-side-label {
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
+}
+.family-card-icon {
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+  display: block;
+}
+.family-line {
+  width: 36px; height: 2px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  border-radius: 2px;
+  margin: 8px 0 16px;
+}
+.family-name { font-size: 0.95rem; color: var(--color-text); margin-bottom: 5px; }
+.family-name-role { color: var(--color-text-light, #888); font-size: 0.82rem; }
+.family-name strong {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+.family-address {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--color-text-light, #666);
+  line-height: 1.6;
+  background: color-mix(in srgb, var(--color-primary) 4%, white);
+  border-radius: 10px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--color-secondary);
+  position: relative; z-index: 1;
+}
+
+@media (min-width: 560px) {
+  .family-grid { flex-direction: row; }
+  .family-card { flex: 1; }
+}

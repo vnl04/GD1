@@ -1,0 +1,94 @@
+{
+  "invite_id": "demo-001",
+  "type": "wedding",
+  "theme_token": {
+    "palette": {
+      "primary": "#1B2A4A",
+      "secondary": "#C9A96E",
+      "background": "#FDFBF7",
+      "text": "#333333"
+    },
+    "font": { "heading": "Playfair Display", "body": "Inter" },
+    "background_motif": "silk_wave",
+    "corner_radius": "soft",
+    "photo_frame_style": "polaroid"
+  },
+  "music_url": "/assets/music/demo-track.mp3",
+  "sections": [
+    {
+      "type": "hero",
+      "groom_name": "Minh Khang",
+      "bride_name": "Thanh Trúc",
+      "cover_quote": "Hôn nhân là chuyện cả đời, yêu người vừa ý, cưới người mình thương.",
+      "cover_image_url": "/assets/demo/cover.jpg"
+    },
+    {
+      "type": "invitation_text",
+      "body": "Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi trong ngày trọng đại của đôi trẻ. Sự hiện diện của quý vị sẽ là nguồn động viên và niềm hạnh phúc lớn lao cho gia đình chúng tôi."
+    },
+    {
+      "type": "family_info",
+      "groom_family": {
+        "father": "Nguyễn Văn An",
+        "mother": "Trần Thị Bích",
+        "address": "12 Lê Lợi, Quận 1, TP. Hồ Chí Minh"
+      },
+      "bride_family": {
+        "father": "Phạm Văn Cường",
+        "mother": "Lê Thị Dung",
+        "address": "45 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh"
+      }
+    },
+    {
+      "type": "datetime",
+      "event_datetime_iso": "2026-12-20T09:00:00+07:00",
+      "lunar_date_text": "Tức ngày 12 tháng 11 năm Bính Ngọ",
+      "show_countdown": true
+    },
+    {
+      "type": "location",
+      "venue_name": "The Adora Center",
+      "address": "431 Hoàng Văn Thụ, Quận Tân Bình, TP. Hồ Chí Minh",
+      "map_embed_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.141578502396!2d106.66174787480509!3d10.799786489345758!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175292415170d11%3A0x6b04323607a70a35!2sThe%20Adora%20Center!5e0!3m2!1svi!2s!4v1724064500000!5m2!1svi!2s",
+      "map_link": "https://maps.app.goo.gl/example"
+    },
+    {
+      "type": "gallery",
+      "layout": "grid",
+      "images": [
+        "/assets/demo/g1.jpg",
+        "/assets/demo/g2.jpg",
+        "/assets/demo/g3.jpg",
+        "/assets/demo/g4.jpg",
+        "/assets/demo/g5.jpg",
+        "/assets/demo/g6.jpg"
+      ]
+    },
+    {
+      "type": "rsvp_form",
+      "guest_name_placeholder": "Tên của bạn",
+      "message_placeholder": "Lời nhắn gửi đến cô dâu chú rể...",
+      "options": ["Sẽ tham dự", "Không thể tham dự"]
+    },
+    {
+      "type": "gift",
+      "bank_accounts": [
+        {
+          "owner": "Nguyễn Minh Khang",
+          "bank": "MBBank",
+          "account_number": "8838683860"
+        },
+        {
+          "owner": "Phạm Thanh Trúc",
+          "bank": "Vietcombank",
+          "account_number": "1234567890"
+        }
+      ]
+    },
+    {
+      "type": "thank_you",
+      "message": "Sự hiện diện của quý khách là niềm hạnh phúc lớn nhất của chúng tôi. Cảm ơn quý vị đã dành thời gian quý báu để chung vui cùng gia đình chúng tôi trong ngày trọng đại này.",
+      "contact_info": "Liên hệ: 0900 000 000 | email@example.com"
+    }
+  ]
+}

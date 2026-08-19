@@ -1,0 +1,114 @@
+/* rsvp_form.css — PREMIUM REBUILD */
+.rsvp-section {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--color-secondary) 8%, var(--color-background)) 0%,
+    var(--color-background) 100%
+  );
+  padding: 72px 20px 80px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.rsvp-section::before {
+  content: '';
+  position: absolute;
+  top: -50px; left: 50%; transform: translateX(-50%);
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-secondary) 10%, transparent), transparent 70%);
+  border-radius: 50%; pointer-events: none;
+}
+
+.rsvp-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-text-light, #777);
+  margin-top: 8px; line-height: 1.5;
+  position: relative; z-index: 1;
+}
+
+.rsvp-form {
+  background: white;
+  border-radius: var(--radius-2xl);
+  padding: 32px 22px 24px;
+  margin: 24px auto 0;
+  max-width: 480px;
+  box-shadow: 0 10px 48px rgba(0,0,0,0.09), 0 2px 8px rgba(0,0,0,0.04);
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 20%, transparent);
+  text-align: left;
+  position: relative; z-index: 1;
+  overflow: hidden;
+}
+/* Top gradient bar */
+.rsvp-form::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-primary));
+}
+/* Corner accent */
+.rsvp-form::after {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 100px; height: 100px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-secondary) 12%, transparent), transparent 70%);
+  border-radius: 50%;
+}
+
+.rsvp-field-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px; }
+
+.rsvp-label {
+  font-size: 0.8rem; font-weight: 600;
+  color: var(--color-primary);
+  letter-spacing: 0.04em;
+}
+
+/* CRITICAL: font-size >= 16px prevents iOS Safari zoom */
+.rsvp-input, .rsvp-select, .rsvp-textarea {
+  font-size: 16px;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-primary) 3%, white);
+  border: 1.5px solid color-mix(in srgb, var(--color-primary) 15%, transparent);
+  border-radius: var(--radius-xl);
+  padding: 13px 16px;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none; appearance: none;
+}
+.rsvp-input:focus, .rsvp-select:focus, .rsvp-textarea:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-secondary) 18%, transparent);
+  background: white;
+}
+.rsvp-textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+
+.rsvp-select-wrapper { position: relative; }
+.rsvp-select { padding-right: 40px; cursor: pointer; }
+.rsvp-select-arrow {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--color-secondary); pointer-events: none; font-size: 0.85rem;
+}
+
+/* Submit — full width, 52px, pill shape */
+.rsvp-submit {
+  width: 100%;
+  min-height: 56px;
+  font-size: 1rem; font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 100px;
+  margin-top: 4px;
+  background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 70%, var(--color-secondary)));
+  color: white;
+  border: none; cursor: pointer;
+  box-shadow: 0 6px 24px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.rsvp-submit:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 10px 32px color-mix(in srgb, var(--color-primary) 45%, transparent); }
+.rsvp-submit:disabled { opacity: 0.65; transform: none; cursor: wait; }
+
+.rsvp-status {
+  min-height: 1.5em; text-align: center;
+  font-size: 0.88rem; line-height: 1.5;
+  color: var(--color-primary); margin-top: 10px;
+}

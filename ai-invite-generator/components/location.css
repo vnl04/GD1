@@ -1,0 +1,73 @@
+/* location.css — PREMIUM REBUILD */
+.location-section {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--color-primary) 5%, var(--color-background)) 0%,
+    var(--color-background) 60%,
+    color-mix(in srgb, var(--color-secondary) 5%, var(--color-background)) 100%
+  );
+  padding: 72px 20px 80px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.location-section::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: -60px;
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-primary) 8%, transparent), transparent 70%);
+  border-radius: 50%; pointer-events: none;
+}
+
+.location-info-card {
+  background: white;
+  border-radius: var(--radius-2xl);
+  padding: 24px 22px;
+  margin: 24px auto 0;
+  max-width: var(--content-max-w);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.07);
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 20%, transparent);
+  position: relative; overflow: hidden; z-index: 1;
+}
+.location-info-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-primary));
+}
+.location-venue-name {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 6px;
+}
+.location-address {
+  font-size: 0.88rem;
+  color: var(--color-text-light, #666);
+  line-height: 1.6;
+  background: color-mix(in srgb, var(--color-primary) 4%, white);
+  border-radius: 10px; padding: 8px 12px;
+  border-left: 2px solid var(--color-secondary);
+  margin-top: 10px; text-align: left;
+}
+
+.location-map-wrapper {
+  margin: 16px auto 0;
+  max-width: var(--content-max-w);
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  position: relative; z-index: 1;
+  border: 2px solid color-mix(in srgb, var(--color-secondary) 20%, transparent);
+  line-height: 0;
+}
+.location-map-wrapper iframe { display: block; width: 100%; }
+
+.location-btn-wrapper {
+  margin-top: 18px;
+  display: flex; justify-content: center;
+  position: relative; z-index: 1;
+}
+.location-map-btn { min-height: 52px; font-size: 0.92rem; letter-spacing: 0.04em; }
